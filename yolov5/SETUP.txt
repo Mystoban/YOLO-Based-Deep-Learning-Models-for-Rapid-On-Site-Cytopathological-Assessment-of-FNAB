@@ -1,0 +1,39 @@
+Thesis pipeline setup
+=====================
+
+For plug-and-play setup on a new PC, use the scripts in the project root:
+
+  Windows:  .\scripts\setup.ps1  then  .\scripts\start.ps1
+  Linux:    ./scripts/setup.sh   then  ./scripts/start.sh
+
+See README.md in the Thesis root for full instructions.
+
+Manual steps (if needed)
+------------------------
+
+1. YOLOv5 core (utils, models) — automated by scripts/ensure_yolov5.py if missing.
+
+2. Install dependencies from Thesis root:
+
+   python -m venv .venv
+   .venv\Scripts\activate          (Windows)
+   source .venv/bin/activate       (Linux/macOS)
+   pip install -r requirements.txt
+   pip install -r yolov5/requirements.txt
+
+3. ONNX models (required):
+
+   finetuned_checkpoints/yolov5m_cluster.onnx
+   finetuned_checkpoints/yolov5m_cell.onnx
+
+4. Edit pipeline_config.json if paths differ.
+
+5. Batch run:
+
+   cd yolov5
+   python run_yolov5_pipeline.py --config pipeline_config.json
+
+6. Web app (from Thesis root):
+
+   python run.py
+   cd frontend && npm install && npm run dev

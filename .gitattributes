@@ -1,0 +1,2 @@
+# Large ONNX weights — use Git LFS when pushing to a remote
+*.onnx filter=lfs diff=lfs merge=lfs -text

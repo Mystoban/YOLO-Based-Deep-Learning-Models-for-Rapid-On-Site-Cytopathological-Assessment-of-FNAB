@@ -1,0 +1,15 @@
+{
+    "input_dir": "../data/processed/cluster/images/val",
+    "output_dir": "predictions/onnx",
+    "cluster_weights": "finetuned_checkpoints/yolov5m_cluster.onnx",
+    "cell_weights": "finetuned_checkpoints/yolov5m_cell.onnx",
+    "device": "cpu",
+    "imgsz": 640,
+    "conf_cl": 0.2,
+    "conf_cell": 0.1,
+    "iou": 0.4,
+    "mode": "center",
+    "iou_gate": 0.1,
+    "expand_px": 10,
+    "keep_if_no_cluster": false
+}
